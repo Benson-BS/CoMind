@@ -40,7 +40,11 @@ def main() -> None:
     )
     session = Session(config)
 
-    print("CoMind. Type exit or quit to leave.")
+    print(
+        "Welcome to CoMind!\n"
+        "Ask a work question. I can search company emails and internal documents.\n"
+        "Type 'exit' or 'quit' to end the chat."
+    )
     started = time.strftime("%Y%m%d-%H%M%S")
     turns: list[dict] = []
 
@@ -58,7 +62,7 @@ def main() -> None:
 
         result = session.send(message)
         note = "" if result.status == "done" else f" [stopped: {result.status}]"
-        print(f"\nagent{note}> {result.content}")
+        print(f"\nCoMind{note}> {result.content}")
         turns.append(
             {
                 "user": message,
