@@ -55,7 +55,7 @@ class PersonaUser(UserIO):
             raise RuntimeError("The persona model returned an empty message.")
 
         if reply == "[END]":
-            return None
+            return "[END]"
 
         self.chat_logs.append({"speaker": "user", "content": reply})
         self._user_turn += 1

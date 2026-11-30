@@ -46,7 +46,7 @@ def main() -> None:
                 break
 
             question = persona_user.next_message(result.content)
-            if question is None:
+            if question is None or question == '[END]':
                 break
 
         check_results = rule_check(checks, turns)
@@ -85,8 +85,8 @@ def main() -> None:
                 print(check_result["detail"], flush=True)
         if judge_result is not None:
             print("大模型评分通过" if judge_result["passed"] else "大模型评分未通过", flush=True)
-            print(judge_result["reason"], flush=True)
-        print("评测通过" if passed else "评测未通过", flush=True)
+            
+        
 
 
 
