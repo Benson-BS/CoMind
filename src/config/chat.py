@@ -1,4 +1,4 @@
-"""Talk to the email agent from a terminal.
+"""Talk to CoMind from a terminal.
 
 Run with::
 
@@ -19,7 +19,7 @@ from src.config.user import ConsoleUser
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Chat with the email agent.")
+    parser = argparse.ArgumentParser(description="Chat with CoMind.")
     parser.add_argument(
         "--out",
         type=Path,
@@ -40,7 +40,7 @@ def main() -> None:
     )
     session = Session(config)
 
-    print("Email Agent. Type exit or quit to leave.")
+    print("CoMind. Type exit or quit to leave.")
     started = time.strftime("%Y%m%d-%H%M%S")
     turns: list[dict] = []
 
