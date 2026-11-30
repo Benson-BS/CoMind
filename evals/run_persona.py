@@ -15,14 +15,16 @@ from src.config.agent_types import AgentConfig
 
 
 def main() -> None:
-    personas = list(load_personas())[:1]
+    #personas = list(load_personas())[:1]
+    personas = list(load_personas())
     if not personas:
         return
 
     runs_dir = Path("runs")
     runs_dir.mkdir(exist_ok=True)
     output_dir = Path(mkdtemp(prefix="sim-", dir=runs_dir))
-
+    passed_count = 0
+    failed_count = 0
     for i, persona in enumerate(personas):
         session_data = persona.sessions[0]
         persona_user = PersonaUser(persona)
@@ -49,7 +51,7 @@ def main() -> None:
             if question is None or question == '[END]':
                 break
 
-        check_results = rule_check(checks, turns)
+        check_results = rule_check(checks, turns, transcript=session.transcript)
         checks_passed = all(result["passed"] for result in check_results)
         
         judge_result: JudgeResult | None = None
@@ -64,6 +66,10 @@ def main() -> None:
             
 
         passed = checks_passed and judge_result is not None and judge_result["passed"]
+        if passed:
+            passed_count += 1
+        else:
+            failed_count += 1
         output_path = output_dir / f"{persona.id}.json"
         record = {
             "persona_id": persona.id,
@@ -86,7 +92,12 @@ def main() -> None:
         if judge_result is not None:
             print("大模型评分通过" if judge_result["passed"] else "大模型评分未通过", flush=True)
             
-        
+    total = len(personas)
+    print(
+        f"共 {total} 个用例 · 通过 {passed_count} · 未通过 {failed_count} · "
+        f"通过率 {passed_count / total:.1%}",
+        flush=True,
+    )    
 
 
 
