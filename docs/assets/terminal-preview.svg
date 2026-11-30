@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 258" role="img" aria-labelledby="title description">
+  <title id="title">CoMind terminal example</title>
+  <desc id="description">CoMind uses an expense policy document to answer a question about the daily meal limit for international travel.</desc>
+  <rect x=".5" y=".5" width="899" height="257" rx="14" fill="#121715" stroke="#586760"/>
+  <path d="M14 1h872a13 13 0 0 1 13 13v32H1V14A13 13 0 0 1 14 1z" fill="#202a25"/>
+  <path d="M1 46.5h898" stroke="#34453c"/>
+  <path d="m23 19 5 5-5 5m8 0h8" fill="none" stroke="#acfa50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="29" fill="#e1eae4" font-family="system-ui,sans-serif" font-size="16" font-weight="600">CoMind terminal</text>
+  <g font-family="ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace" font-size="17">
+    <text x="25" y="84" fill="#e1eae4"><tspan fill="#acfa50">$</tspan> python -m src.config.chat</text>
+    <text x="25" y="113" fill="#a5b7ad">CoMind. Type exit or quit to leave.</text>
+    <rect x="17" y="134" width="866" height="43" rx="6" fill="#1e2b23"/>
+    <text x="25" y="161" fill="#f1f6f2"><tspan fill="#acfa50">you&gt;</tspan> What is the daily meal limit for international travel?</text>
+    <text x="25" y="207" fill="#e1eae4"><tspan fill="#acfa50">agent&gt;</tspan> The 2026 expense policy sets the limit at $95 per day.</text>
+    <text x="107" y="233" fill="#a5b7ad">Source: expense-policy-2026.md</text>
+  </g>
+</svg>
